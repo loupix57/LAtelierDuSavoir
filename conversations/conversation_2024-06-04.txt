@@ -62,3 +62,17 @@ Ajout des features principales :
 - Adaptation du script d'import HTML pour découper en chapitres (<h2>) et paragraphes (<p>)
 - Les endpoints backend renvoient la structure complète d'un cours
 - Le frontend affiche les chapitres et paragraphes dans la page de détail d'un cours 
+
+[2024-06-04 - Suite 5]
+
+- Convention de commit utilisée :
+  - [ADD] : Ajout d'une nouvelle fonctionnalité, d'un fichier, d'un module, etc.
+  - [DEL] : Suppression de code, de fichiers, de fonctionnalités.
+  - [FIX] : Correction de bug, d'un comportement inattendu.
+  - [UPDATE] : Modification/amélioration d'une fonctionnalité existante, refactor, mise à jour de dépendances, etc.
+  - [DOC] : Ajout ou modification de documentation (README, commentaires…)
+  - [REFACTOR] : Refactorisation du code sans ajout de fonctionnalité ni correction de bug.
+  - [STYLE] : Changement de style/formatage (indentation, renommage, etc.)
+  - [TEST] : Ajout ou modification de tests.
+  - [SEC] : Correction ou ajout lié à la sécurité.
+- Possibilité de combiner les tags (ex : [ADD][DOC]) pour plus de clarté dans l'historique git. 

@@ -9,7 +9,7 @@ const queries = [
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL,
     name TEXT,
-    role TEXT DEFAULT 'user',
+    role TEXT DEFAULT 'user' CHECK(role IN ('admin','auteur','moderateur','user')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
   );`,
   // Table courses

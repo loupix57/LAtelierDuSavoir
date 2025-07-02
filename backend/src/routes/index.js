@@ -2,12 +2,13 @@ const express = require('express');
 const router = express.Router();
 const userRoutes = require('./userRoutes');
 const auth = require('../middlewares/auth');
+const requireRole = require('../middlewares/requireRole');
 
 // Ici on ajoutera les routes auth, courses, users, payments, tests
 
 router.use('/users', userRoutes);
 
-router.get('/admin/stats', auth, async (req, res) => {
+router.get('/admin/stats', auth, requireRole('admin'), async (req, res) => {
   // On suppose que seul l'admin (id=1) peut voir les stats
   if (!req.user || req.user.id !== 1) return res.status(403).json({ error: 'Accès refusé' });
   const db = require('../config');
@@ -35,5 +36,8 @@ router.get('/admin/stats', auth, async (req, res) => {
     res.status(500).json({ error: 'Erreur stats' });
   }
 });
+
+// Restriction sur les fichiers statiques (uploads)
+router.use('/uploads', require('../middlewares/auth'), requireRole(['admin','auteur']), express.static('uploads'));
 
 module.exports = router; 
