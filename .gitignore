@@ -1,0 +1,29 @@
+# Node
+node_modules/
+.env
+.env.*
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build
+/dist
+/build
+/frontend/dist
+/frontend/build
+
+# SQLite
+backend/db/*.sqlite3
+
+# Mac/Windows
+.DS_Store
+Thumbs.db
+
+# Test
+coverage/
+
+# IDE
+.vscode/
+.idea/ 

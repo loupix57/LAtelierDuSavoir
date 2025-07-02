@@ -1,0 +1,35 @@
+# Atelier Du Savoir
+
+Bienvenue dans l'Atelier Du Savoir !
+
+Ici, tu peux vendre tes propres cours, formations et tests en ligne, avec une ambiance chaleureuse et un workflow fluide. Tout est pensé pour que la création et la gestion des contenus soient simples, et que l'expérience utilisateur soit agréable.
+
+## Lancer le projet
+
+**Backend**
+```
+cd backend
+npm install
+node db/init.js # (pour initialiser la base)
+npm run dev
+```
+
+**Frontend**
+```
+cd frontend
+npm install
+npm run dev
+```
+
+- Le backend tourne par défaut sur http://localhost:4000
+- Le frontend sur http://localhost:5173
+
+## L'esprit du projet
+
+- Un seul créateur de contenu (toi !)
+- Des cours gratuits limités, le reste est payant
+- Automatisation possible avec n8n et des prompts IA
+- Un thème atelier, ambiance bois, lumière douce, outils, etc.
+- Code simple, humain, facile à faire évoluer
+
+N'hésite pas à adapter, bidouiller, et faire évoluer l'Atelier à ta sauce ! 
