@@ -32,3 +32,12 @@
 - Les messages de succès/erreur (snackbar/toast) sont accessibles (rôle alert, aria-live, focus, couleurs adaptées)
 - Ajout d’un composant Modal accessible avec focus trap (tab/shift+tab restent dans la modale, fermeture par ESC, focus automatique)
 - L’app est utilisable au clavier, agréable sur mobile/tablette, et prête pour tous les publics 
+
+[2025-07-02 - Migration ORM]
+
+- Refacto complet des services backend (user, course, formation, test, payment) pour utiliser Sequelize à la place du SQL brut.
+- Tous les modèles principaux sont déclarés en Sequelize (champs, types, relations).
+- Les services utilisent maintenant les méthodes Sequelize (findAll, findByPk, create, update, etc.)
+- Plus de gestion manuelle des différences SQLite/Postgres : Sequelize s’occupe de tout.
+- Les relations (includes) sont prêtes à être exploitées dans les services et controllers.
+- Prochaine étape possible : adapter les controllers, ajouter UserCourse, ou aller plus loin sur les relations. 

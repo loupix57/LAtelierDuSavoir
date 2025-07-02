@@ -1,4 +1,4 @@
-const env = process.env.NODE_ENV || 'development';
+const env = process.env.NODE_ENV || 'dev';
 const config = require(`../../environnement/${env}.js`);
 
 let db = null;

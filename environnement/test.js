@@ -5,7 +5,7 @@ module.exports = {
   NODE_ENV: 'test',
   DATABASE: {
     client: 'sqlite',
-    sqlitePath: './db/test.sqlite3',
+    sqlitePath: '../db/test.sqlite3',
     postgresUrl: '',
   },
   STRIPE_SECRET_KEY: 'sk_test_...',

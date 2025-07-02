@@ -1,23 +1,37 @@
 # Backend Atelier Du Savoir
 
-Pour lancer le backend :
+## ORM & Modèles
+- Utilisation de Sequelize pour gérer la base de données (SQLite en dev/test, PostgreSQL en prod)
+- Tous les modèles sont déclarés dans `src/models/` (User, Course, Chapter, etc.)
+- Les tables sont créées automatiquement avec `node db/init.js`
+- Plus besoin de requêtes SQL à la main
 
+## Services
+- Toute la logique métier passe par les services, qui utilisent maintenant Sequelize
+- Les services sont dans `src/services/`
+
+## Lancer le backend
 ```
 cd backend
 npm install
-node db/init.js # (pour initialiser la base)
+node db/init.js # (pour initialiser la base et les tables)
 npm run dev
 ```
 
-- Utilise SQLite en dev/test, PostgreSQL en prod
-- Toutes les tables et relations sont créées automatiquement 
+## Tests
+- Pour lancer tous les tests :
+```
+npm test
+```
+- Les fichiers de test sont dans le dossier `backend/tests/`.
+- Les tests utilisent Jest et Supertest (pour les routes API).
 
 ## Architecture backend (2024-06)
 
 - **Pattern controller/service** :
   - Les routes appellent uniquement le controller, qui délègue toute la logique métier au service.
   - Les services gèrent la BDD, Stripe, etc. Les routes sont ultra-simples.
-- **Validation d’input** :
+- **Validation d'input** :
   - Utilisation de express-validator sur toutes les routes sensibles (création/modification user, cours, formations, tests).
   - Middleware générique `validate.js` pour centraliser la gestion des erreurs de validation.
 - **Gestion des erreurs** :

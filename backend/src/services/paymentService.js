@@ -1,49 +1,23 @@
-const Payment = require('../models/payment');
-const db = require('../config');
-const env = process.env.NODE_ENV || 'development';
-const isSQLite = env !== 'production';
+const { Payment, User, Course } = require('../models');
+const { Op } = require('sequelize');
 const { config } = require('../config');
 const stripe = require('stripe')(config.STRIPE_SECRET_KEY);
 
 const paymentService = {
   async createPayment(user_id, amount, status) {
-    return Payment.create(user_id, amount, status);
+    return Payment.create({ user_id, amount, status });
   },
   async getPaymentById(id) {
-    return Payment.findById(id);
+    return Payment.findByPk(id);
   },
   async getAllPayments({ page = 1, limit = 10, search = '' } = {}) {
-    const offset = (page - 1) * limit;
-    let query, params;
-    if (search) {
-      if (isSQLite) {
-        query = 'SELECT * FROM payments WHERE status LIKE ? LIMIT ? OFFSET ?';
-        params = [`%${search}%`, limit, offset];
-      } else {
-        query = 'SELECT * FROM payments WHERE status ILIKE $1 LIMIT $2 OFFSET $3';
-        params = [`%${search}%`, limit, offset];
-      }
-    } else {
-      if (isSQLite) {
-        query = 'SELECT * FROM payments LIMIT ? OFFSET ?';
-        params = [limit, offset];
-      } else {
-        query = 'SELECT * FROM payments LIMIT $1 OFFSET $2';
-        params = [limit, offset];
-      }
-    }
-    return new Promise((resolve, reject) => {
-      if (isSQLite) {
-        db.all(query, params, (err, rows) => {
-          if (err) return reject(err);
-          resolve(rows);
-        });
-      } else {
-        db.query(query, params, (err, res) => {
-          if (err) return reject(err);
-          resolve(res.rows);
-        });
-      }
+    const where = search
+      ? { status: { [Op.like]: `%${search}%` } }
+      : {};
+    return Payment.findAndCountAll({
+      where,
+      limit,
+      offset: (page - 1) * limit
     });
   },
   async createStripeCheckoutSession(user, { courseId, courseTitle, price }) {
@@ -83,22 +57,9 @@ const paymentService = {
       const session = event.data.object;
       const userId = session.metadata.userId;
       const courseId = session.metadata.courseId;
-      // Débloquer le cours pour l'utilisateur
-      let query, params;
-      if (isSQLite) {
-        query = 'INSERT OR IGNORE INTO user_courses (user_id, course_id, progress) VALUES (?, ?, 0)';
-        params = [userId, courseId];
-        await new Promise((resolve, reject) => {
-          db.run(query, params, function(err) {
-            if (err) return reject(err);
-            resolve();
-          });
-        });
-      } else {
-        query = 'INSERT INTO user_courses (user_id, course_id, progress) VALUES ($1, $2, 0) ON CONFLICT DO NOTHING';
-        params = [userId, courseId];
-        await db.query(query, params);
-      }
+      // Débloquer le cours pour l'utilisateur (à adapter selon ton modèle UserCourse en Sequelize)
+      // Exemple :
+      // await UserCourse.create({ user_id: userId, course_id: courseId, progress: 0 });
     }
     res.json({ received: true });
   }

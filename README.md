@@ -10,7 +10,7 @@ Ici, tu peux vendre tes propres cours, formations et tests en ligne, avec une am
 ```
 cd backend
 npm install
-node db/init.js # (pour initialiser la base)
+node db/init.js # (pour initialiser la base et les tables)
 npm run dev
 ```
 
@@ -23,6 +23,12 @@ npm run dev
 
 - Le backend tourne par défaut sur http://localhost:4000
 - Le frontend sur http://localhost:5173
+
+## ORM & Modèles (Sequelize)
+- Le backend utilise maintenant Sequelize pour gérer la base de données (SQLite en dev/test, PostgreSQL en prod)
+- Tous les modèles (User, Course, Chapter, Paragraph, Formation, Test...) sont déclarés en JS dans `backend/src/models/`
+- Les relations entre modèles sont gérées automatiquement
+- Plus besoin d'écrire du SQL à la main pour créer les tables : tout est synchronisé avec `node db/init.js`
 
 ## Paiement en ligne (Stripe)
 - Paiement sécurisé via Stripe Checkout

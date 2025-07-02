@@ -1,70 +1,47 @@
-const db = require('../config');
-const env = process.env.NODE_ENV || 'development';
-const isSQLite = env !== 'production';
+const { Sequelize, DataTypes } = require('sequelize');
+const env = process.env.NODE_ENV || 'dev';
+const config = require(`../../../environnement/${env}.js`);
 
-const User = {
-  create: (email, password, name, role = 'user') => {
-    return new Promise((resolve, reject) => {
-      const q = 'INSERT INTO users (email, password, name, role) VALUES (?, ?, ?, ?)';
-      const values = [email, password, name, role];
-      if (isSQLite) {
-        db.run(q, values, function(err) {
-          if (err) return reject(err);
-          resolve({ id: this.lastID, email, name, role });
+let sequelize;
+if (config.DATABASE.client === 'postgres') {
+  sequelize = new Sequelize(config.DATABASE.postgresUrl, {
+    dialect: 'postgres',
+    logging: false,
         });
       } else {
-        db.query('INSERT INTO users (email, password, name, role) VALUES ($1, $2, $3, $4) RETURNING *', values, (err, res) => {
-          if (err) return reject(err);
-          resolve(res.rows[0]);
-        });
-      }
-    });
+  sequelize = new Sequelize({
+    dialect: 'sqlite',
+    storage: config.DATABASE.sqlitePath,
+    logging: false,
+  });
+}
+
+const User = sequelize.define('User', {
+  email: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    unique: true,
+    validate: { isEmail: true }
   },
-  findById: (id) => {
-    return new Promise((resolve, reject) => {
-      if (isSQLite) {
-        db.get('SELECT * FROM users WHERE id = ?', [id], (err, row) => {
-          if (err) return reject(err);
-          resolve(row);
-        });
-      } else {
-        db.query('SELECT * FROM users WHERE id = $1', [id], (err, res) => {
-          if (err) return reject(err);
-          resolve(res.rows[0]);
-        });
-      }
-    });
+  password: {
+    type: DataTypes.STRING,
+    allowNull: false
   },
-  findByEmail: (email) => {
-    return new Promise((resolve, reject) => {
-      if (isSQLite) {
-        db.get('SELECT * FROM users WHERE email = ?', [email], (err, row) => {
-          if (err) return reject(err);
-          resolve(row);
-        });
-      } else {
-        db.query('SELECT * FROM users WHERE email = $1', [email], (err, res) => {
-          if (err) return reject(err);
-          resolve(res.rows[0]);
-        });
-      }
-    });
+  name: {
+    type: DataTypes.STRING
   },
-  all: () => {
-    return new Promise((resolve, reject) => {
-      if (isSQLite) {
-        db.all('SELECT * FROM users', [], (err, rows) => {
-          if (err) return reject(err);
-          resolve(rows);
-        });
-      } else {
-        db.query('SELECT * FROM users', (err, res) => {
-          if (err) return reject(err);
-          resolve(res.rows);
-        });
-      }
-    });
+  role: {
+    type: DataTypes.STRING,
+    defaultValue: 'user',
+    validate: {
+      isIn: [['admin', 'auteur', 'moderateur', 'user']]
+    }
   }
-};
+}, {
+  tableName: 'users',
+  timestamps: true,
+  createdAt: 'created_at',
+  updatedAt: false
+});
 
-module.exports = User; 
+module.exports = { User, sequelize }; 
