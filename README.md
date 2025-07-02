@@ -24,6 +24,15 @@ npm run dev
 - Le backend tourne par défaut sur http://localhost:4000
 - Le frontend sur http://localhost:5173
 
+## Paiement en ligne (Stripe)
+- Paiement sécurisé via Stripe Checkout
+- Webhook pour débloquer automatiquement les cours après paiement
+- Prix modifiable dans le code (par défaut 19,99 €)
+
+## Admin & Stats
+- Interface admin pour gérer les cours, formations, utilisateurs (à venir)
+- Dashboard stats : inscrits, ventes, progression, etc. (à venir)
+
 ## L'esprit du projet
 
 - Un seul créateur de contenu (toi !)

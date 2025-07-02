@@ -1,4 +1,7 @@
 [2024-06-04 1er message]
+vendre des cours en ligne
+
+[2024-06-04 2e message]
 Ok, je vois ce que tu veux faire : une plateforme où tu vends tes propres cours, formations et tests en ligne, mais tu veux limiter le nombre de contenus gratuits pour les visiteurs. Et tu veux que tout le contenu soit créé par toi, avec un peu d'automatisation (genre n8n, prompts IA, etc).
 
 Voilà comment je vois le truc, étape par étape, en mode simple et humain :
@@ -26,7 +29,20 @@ Voilà comment je vois le truc, étape par étape, en mode simple et humain :
 
 Dis-moi si tu veux que je t'aide à poser les bases du projet (genre structure de fichiers, techno à utiliser, ou même un premier squelette de site). Ou si tu veux qu'on creuse un point précis (genre workflow n8n, gestion des accès, etc). Tu veux partir sur quoi en premier ?
 
-[2024-06-04 2e message]
-Ok, je vais te faire ça ! Je vais enregistrer notre conversation dans un fichier texte, avec un nom sympa et la date du jour. Chaque paragraphe sera daté, et je vais mettre le fichier dans un dossier dédié, genre "conversations" ou "archives" dans ton projet.
+[2024-06-04]
+Début du développement, mise en place de l'architecture backend (Node.js/Express, PostgreSQL/SQLite), frontend (React/Vite), thème Atelier Du Savoir, docs, .gitignore, etc.
 
-Je m'occupe de tout ça tout de suite. 
+[2024-06-04]
+Ajout des features principales :
+- Authentification, inscription, connexion, reset mot de passe
+- Catalogue des cours avec recherche et pagination
+- Navigation fluide, pages principales, design chaleureux
+
+[2024-06-04 - Suite]
+
+- Intégration du paiement réel avec Stripe (backend + frontend)
+- Webhook Stripe pour débloquer automatiquement les cours après paiement
+- Bouton d'achat sur le frontend, redirection vers Stripe, gestion de l'accès après paiement
+- Préparation de l'interface admin (gestion des cours, formations, utilisateurs) et du dashboard stats
+
+(Tu peux compléter avec les détails de chaque étape si tu veux garder une trace précise !) 
