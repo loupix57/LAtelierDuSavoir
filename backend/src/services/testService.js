@@ -43,6 +43,28 @@ const testService = {
         });
       }
     });
+  },
+  async updateTest(id, { title, questions }) {
+    let q, params;
+    if (db.config.DATABASE && db.config.DATABASE.client !== 'postgres') {
+      q = 'UPDATE tests SET title = ?, questions = ? WHERE id = ?';
+      params = [title, JSON.stringify(questions), id];
+      return new Promise((resolve, reject) => {
+        db.run(q, params, function(err) {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    } else {
+      q = 'UPDATE tests SET title = $1, questions = $2 WHERE id = $3';
+      params = [title, JSON.stringify(questions), id];
+      return new Promise((resolve, reject) => {
+        db.query(q, params, (err) => {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    }
   }
 };
 

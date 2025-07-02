@@ -46,6 +46,28 @@ const formationService = {
   },
   async addCourseToFormation(formation_id, course_id) {
     return Formation.addCourse(formation_id, course_id);
+  },
+  async updateFormation(id, { title, description }) {
+    let q, params;
+    if (db.config.DATABASE && db.config.DATABASE.client !== 'postgres') {
+      q = 'UPDATE formations SET title = ?, description = ? WHERE id = ?';
+      params = [title, description, id];
+      return new Promise((resolve, reject) => {
+        db.run(q, params, function(err) {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    } else {
+      q = 'UPDATE formations SET title = $1, description = $2 WHERE id = $3';
+      params = [title, description, id];
+      return new Promise((resolve, reject) => {
+        db.query(q, params, (err) => {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    }
   }
 };
 

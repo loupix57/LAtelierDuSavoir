@@ -44,6 +44,89 @@ const courseService = {
         });
       }
     });
+  },
+  async updateCourse(id, { title, description, content }) {
+    let q, params;
+    if (db.config.DATABASE && db.config.DATABASE.client !== 'postgres') {
+      q = 'UPDATE courses SET title = ?, description = ?, content = ? WHERE id = ?';
+      params = [title, description, content, id];
+      return new Promise((resolve, reject) => {
+        db.run(q, params, function(err) {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    } else {
+      q = 'UPDATE courses SET title = $1, description = $2, content = $3 WHERE id = $4';
+      params = [title, description, content, id];
+      return new Promise((resolve, reject) => {
+        db.query(q, params, (err) => {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    }
+  },
+  async updateChapter(id, { title, position }) {
+    let q, params;
+    if (db.config.DATABASE && db.config.DATABASE.client !== 'postgres') {
+      q = 'UPDATE chapters SET title = ?, position = ? WHERE id = ?';
+      params = [title, position, id];
+      return new Promise((resolve, reject) => {
+        db.run(q, params, function(err) {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    } else {
+      q = 'UPDATE chapters SET title = $1, position = $2 WHERE id = $3';
+      params = [title, position, id];
+      return new Promise((resolve, reject) => {
+        db.query(q, params, (err) => {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    }
+  },
+  async updateParagraph(id, { content, position }) {
+    let q, params;
+    if (db.config.DATABASE && db.config.DATABASE.client !== 'postgres') {
+      q = 'UPDATE paragraphs SET content = ?, position = ? WHERE id = ?';
+      params = [content, position, id];
+      return new Promise((resolve, reject) => {
+        db.run(q, params, function(err) {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    } else {
+      q = 'UPDATE paragraphs SET content = $1, position = $2 WHERE id = $3';
+      params = [content, position, id];
+      return new Promise((resolve, reject) => {
+        db.query(q, params, (err) => {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    }
+  },
+  async buyCourse(userId, courseId) {
+    let query, params;
+    if (isSQLite) {
+      query = 'INSERT OR IGNORE INTO user_courses (user_id, course_id, progress) VALUES (?, ?, 0)';
+      params = [userId, courseId];
+      return new Promise((resolve, reject) => {
+        db.run(query, params, function(err) {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    } else {
+      query = 'INSERT INTO user_courses (user_id, course_id, progress) VALUES ($1, $2, 0) ON CONFLICT DO NOTHING';
+      params = [userId, courseId];
+      return db.query(query, params);
+    }
   }
 };
 

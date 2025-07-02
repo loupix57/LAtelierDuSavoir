@@ -31,6 +31,21 @@ const paymentController = {
     } catch (err) {
       res.status(500).json({ error: err.message });
     }
+  },
+  async checkout(req, res, next) {
+    try {
+      const sessionUrl = await paymentService.createStripeCheckoutSession(req.user, req.body);
+      res.json({ url: sessionUrl });
+    } catch (err) {
+      next(err);
+    }
+  },
+  async webhook(req, res, next) {
+    try {
+      await paymentService.handleStripeWebhook(req, res);
+    } catch (err) {
+      next(err);
+    }
   }
 };
 

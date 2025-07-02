@@ -40,6 +40,14 @@ const formationController = {
     } catch (err) {
       res.status(400).json({ error: err.message });
     }
+  },
+  async update(req, res, next) {
+    try {
+      await formationService.updateFormation(req.params.id, req.body);
+      res.json({ success: true });
+    } catch (err) {
+      next(err);
+    }
   }
 };
 

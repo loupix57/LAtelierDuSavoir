@@ -1,7 +1,7 @@
-[2024-06-04 1er message]
+[2025-07-01 1er message]
 vendre des cours en ligne
 
-[2024-06-04 2e message]
+[2025-07-01 2e message]
 Ok, je vois ce que tu veux faire : une plateforme où tu vends tes propres cours, formations et tests en ligne, mais tu veux limiter le nombre de contenus gratuits pour les visiteurs. Et tu veux que tout le contenu soit créé par toi, avec un peu d'automatisation (genre n8n, prompts IA, etc).
 
 Voilà comment je vois le truc, étape par étape, en mode simple et humain :
@@ -29,16 +29,16 @@ Voilà comment je vois le truc, étape par étape, en mode simple et humain :
 
 Dis-moi si tu veux que je t'aide à poser les bases du projet (genre structure de fichiers, techno à utiliser, ou même un premier squelette de site). Ou si tu veux qu'on creuse un point précis (genre workflow n8n, gestion des accès, etc). Tu veux partir sur quoi en premier ?
 
-[2024-06-04]
+[2025-07-01]
 Début du développement, mise en place de l'architecture backend (Node.js/Express, PostgreSQL/SQLite), frontend (React/Vite), thème Atelier Du Savoir, docs, .gitignore, etc.
 
-[2024-06-04]
+[2025-07-01]
 Ajout des features principales :
 - Authentification, inscription, connexion, reset mot de passe
 - Catalogue des cours avec recherche et pagination
 - Navigation fluide, pages principales, design chaleureux
 
-[2024-06-04 - Suite]
+[2025-07-01 - Suite]
 
 - Intégration du paiement réel avec Stripe (backend + frontend)
 - Webhook Stripe pour débloquer automatiquement les cours après paiement
@@ -47,7 +47,7 @@ Ajout des features principales :
 
 (Tu peux compléter avec les détails de chaque étape si tu veux garder une trace précise !)
 
-[2024-06-04 - Suite 2]
+[2025-07-01 - Suite 2]
 
 - Réorganisation des vues admin dans le dossier pages/admin pour une structure plus claire
 - Mise à jour des imports et des routes pour pointer vers les nouveaux fichiers
@@ -55,7 +55,7 @@ Ajout des features principales :
 
 (Tu peux compléter avec d'autres détails si besoin)
 
-[2024-06-04 - Suite 3]
+[2025-07-01 - Suite 3]
 
 - Refonte de la structure des cours : un cours contient plusieurs chapitres, chaque chapitre plusieurs paragraphes
 - Ajout des tables chapters et paragraphs dans la BDD
@@ -63,7 +63,7 @@ Ajout des features principales :
 - Les endpoints backend renvoient la structure complète d'un cours
 - Le frontend affiche les chapitres et paragraphes dans la page de détail d'un cours 
 
-[2024-06-04 - Suite 5]
+[2025-07-01 - Suite 5]
 
 - Convention de commit utilisée :
   - [ADD] : Ajout d'une nouvelle fonctionnalité, d'un fichier, d'un module, etc.
@@ -75,4 +75,4 @@ Ajout des features principales :
   - [STYLE] : Changement de style/formatage (indentation, renommage, etc.)
   - [TEST] : Ajout ou modification de tests.
   - [SEC] : Correction ou ajout lié à la sécurité.
-- Possibilité de combiner les tags (ex : [ADD][DOC]) pour plus de clarté dans l'historique git. 
+- Possibilité de combiner les tags (ex : [ADD][DOC]) pour plus de clarté dans l'historique git.

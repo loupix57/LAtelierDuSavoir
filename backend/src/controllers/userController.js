@@ -31,6 +31,15 @@ const userController = {
     } catch (err) {
       res.status(500).json({ error: err.message });
     }
+  },
+  async getMe(req, res, next) {
+    try {
+      const user = await userService.getUserById(req.user.id);
+      if (!user) return res.status(404).json({ error: 'User non trouvé' });
+      res.json(user);
+    } catch (err) {
+      next(err);
+    }
   }
 };
 

@@ -1,0 +1,10 @@
+[2025-07-02 - Optimisation backend]
+
+- Refacto complet des routes backend pour appliquer le pattern controller/service :
+  - Toute la logique métier (SQL, Stripe, etc.) déplacée dans les services.
+  - Les routes sont ultra-simples, elles appellent juste le controller.
+- Ajout d’un middleware d’erreur global (errorHandler) pour centraliser la gestion des erreurs.
+- Intégration de express-validator pour la validation d’input sur toutes les routes sensibles (création/modification user, cours, formations, tests).
+  - Middleware validate.js pour centraliser la gestion des erreurs de validation.
+- Ajout des routes de modification (PUT) pour formations et tests, avec validation.
+- Code beaucoup plus lisible, modulaire, et prêt à scaler. 

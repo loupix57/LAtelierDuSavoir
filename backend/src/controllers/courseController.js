@@ -39,6 +39,38 @@ const courseController = {
     } catch (err) {
       res.status(500).json({ error: err.message });
     }
+  },
+  async updateCourse(req, res, next) {
+    try {
+      await courseService.updateCourse(req.params.id, req.body);
+      res.json({ success: true });
+    } catch (err) {
+      next(err);
+    }
+  },
+  async updateChapter(req, res, next) {
+    try {
+      await courseService.updateChapter(req.params.id, req.body);
+      res.json({ success: true });
+    } catch (err) {
+      next(err);
+    }
+  },
+  async updateParagraph(req, res, next) {
+    try {
+      await courseService.updateParagraph(req.params.id, req.body);
+      res.json({ success: true });
+    } catch (err) {
+      next(err);
+    }
+  },
+  async buyCourse(req, res, next) {
+    try {
+      await courseService.buyCourse(req.user.id, req.params.id);
+      res.json({ success: true, message: 'Cours débloqué !' });
+    } catch (err) {
+      next(err);
+    }
   }
 };
 
