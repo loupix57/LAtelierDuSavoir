@@ -7,11 +7,10 @@ export default function Admin() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Ici, on suppose que l'admin est le premier user (à améliorer plus tard)
-    if (!user || user.id !== 1) navigate('/');
+    if (!user || user.role !== 'admin') navigate('/');
   }, [user, navigate]);
 
-  if (!user || user.id !== 1) return null;
+  if (!user || user.role !== 'admin') return null;
 
   return (
     <div className="atelier-page">

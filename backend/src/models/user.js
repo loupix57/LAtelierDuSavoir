@@ -3,17 +3,17 @@ const env = process.env.NODE_ENV || 'development';
 const isSQLite = env !== 'production';
 
 const User = {
-  create: (email, password, name) => {
+  create: (email, password, name, role = 'user') => {
     return new Promise((resolve, reject) => {
-      const q = 'INSERT INTO users (email, password, name) VALUES (?, ?, ?)';
-      const values = [email, password, name];
+      const q = 'INSERT INTO users (email, password, name, role) VALUES (?, ?, ?, ?)';
+      const values = [email, password, name, role];
       if (isSQLite) {
         db.run(q, values, function(err) {
           if (err) return reject(err);
-          resolve({ id: this.lastID, email, name });
+          resolve({ id: this.lastID, email, name, role });
         });
       } else {
-        db.query('INSERT INTO users (email, password, name) VALUES ($1, $2, $3) RETURNING *', values, (err, res) => {
+        db.query('INSERT INTO users (email, password, name, role) VALUES ($1, $2, $3, $4) RETURNING *', values, (err, res) => {
           if (err) return reject(err);
           resolve(res.rows[0]);
         });

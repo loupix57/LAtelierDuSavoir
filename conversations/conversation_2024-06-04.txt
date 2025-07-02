@@ -53,4 +53,12 @@ Ajout des features principales :
 - Mise à jour des imports et des routes pour pointer vers les nouveaux fichiers
 - Dashboard admin toujours accessible, gestion des cours, formations, utilisateurs, stats avec graphiques
 
-(Tu peux compléter avec d'autres détails si besoin) 
+(Tu peux compléter avec d'autres détails si besoin)
+
+[2024-06-04 - Suite 3]
+
+- Refonte de la structure des cours : un cours contient plusieurs chapitres, chaque chapitre plusieurs paragraphes
+- Ajout des tables chapters et paragraphs dans la BDD
+- Adaptation du script d'import HTML pour découper en chapitres (<h2>) et paragraphes (<p>)
+- Les endpoints backend renvoient la structure complète d'un cours
+- Le frontend affiche les chapitres et paragraphes dans la page de détail d'un cours 
