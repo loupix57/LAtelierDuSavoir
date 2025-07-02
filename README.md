@@ -30,8 +30,8 @@ npm run dev
 - Prix modifiable dans le code (par défaut 19,99 €)
 
 ## Admin & Stats
-- Interface admin pour gérer les cours, formations, utilisateurs (à venir)
-- Dashboard stats : inscrits, ventes, progression, etc. (à venir)
+- Interface admin pour gérer les cours, formations, utilisateurs (toutes les vues admin sont dans `src/pages/admin`)
+- Dashboard stats : inscrits, ventes, progression, etc. (avec graphiques)
 
 ## L'esprit du projet
 

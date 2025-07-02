@@ -1,9 +1,39 @@
 const express = require('express');
 const router = express.Router();
 const userRoutes = require('./userRoutes');
+const auth = require('../middlewares/auth');
 
 // Ici on ajoutera les routes auth, courses, users, payments, tests
 
 router.use('/users', userRoutes);
+
+router.get('/admin/stats', auth, async (req, res) => {
+  // On suppose que seul l'admin (id=1) peut voir les stats
+  if (!req.user || req.user.id !== 1) return res.status(403).json({ error: 'Accès refusé' });
+  const db = require('../config');
+  const env = process.env.NODE_ENV || 'development';
+  const isSQLite = env !== 'production';
+  function count(table) {
+    return new Promise((resolve, reject) => {
+      const q = isSQLite ? `SELECT COUNT(*) as count FROM ${table}` : `SELECT COUNT(*) FROM ${table}`;
+      if (isSQLite) {
+        db.get(q, [], (err, row) => err ? reject(err) : resolve(row.count));
+      } else {
+        db.query(q, (err, result) => err ? reject(err) : resolve(result.rows[0].count));
+      }
+    });
+  }
+  try {
+    const [users, courses, formations, payments] = await Promise.all([
+      count('users'),
+      count('courses'),
+      count('formations'),
+      count('payments')
+    ]);
+    res.json({ users, courses, formations, payments });
+  } catch (err) {
+    res.status(500).json({ error: 'Erreur stats' });
+  }
+});
 
 module.exports = router; 

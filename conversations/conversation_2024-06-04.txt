@@ -45,4 +45,12 @@ Ajout des features principales :
 - Bouton d'achat sur le frontend, redirection vers Stripe, gestion de l'accès après paiement
 - Préparation de l'interface admin (gestion des cours, formations, utilisateurs) et du dashboard stats
 
-(Tu peux compléter avec les détails de chaque étape si tu veux garder une trace précise !) 
+(Tu peux compléter avec les détails de chaque étape si tu veux garder une trace précise !)
+
+[2024-06-04 - Suite 2]
+
+- Réorganisation des vues admin dans le dossier pages/admin pour une structure plus claire
+- Mise à jour des imports et des routes pour pointer vers les nouveaux fichiers
+- Dashboard admin toujours accessible, gestion des cours, formations, utilisateurs, stats avec graphiques
+
+(Tu peux compléter avec d'autres détails si besoin) 
