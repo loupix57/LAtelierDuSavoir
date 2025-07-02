@@ -75,4 +75,3 @@ Ajout des features principales :
   - [STYLE] : Changement de style/formatage (indentation, renommage, etc.)
   - [TEST] : Ajout ou modification de tests.
   - [SEC] : Correction ou ajout lié à la sécurité.
-- Possibilité de combiner les tags (ex : [ADD][DOC]) pour plus de clarté dans l'historique git.

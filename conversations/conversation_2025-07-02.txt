@@ -24,3 +24,11 @@
   - Mettre en place le lazy loading des pages
   - Ajouter un composant de notifications global
   - Uniformiser les styles et améliorer le responsive 
+
+[2025-07-02 - Accessibilité & UX avancée]
+
+- Ajout d’un dark mode global, activable depuis la NavBar, avec variables CSS et mémorisation du choix utilisateur
+- Tous les formulaires, listes et boutons sont responsives et accessibles (labels, aria-labels, navigation clavier, focus visible)
+- Les messages de succès/erreur (snackbar/toast) sont accessibles (rôle alert, aria-live, focus, couleurs adaptées)
+- Ajout d’un composant Modal accessible avec focus trap (tab/shift+tab restent dans la modale, fermeture par ESC, focus automatique)
+- L’app est utilisable au clavier, agréable sur mobile/tablette, et prête pour tous les publics 

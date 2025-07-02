@@ -27,3 +27,11 @@ If you are developing a production application, we recommend using TypeScript wi
 - Privilégier les petits composants réutilisables
 - Utiliser le lazy loading pour les pages lourdes ou peu consultées
 - Centraliser la gestion des états globaux (auth, notifications) dans des hooks ou contextes
+
+## Accessibilité & UX avancée (2025-07)
+
+- Dark mode global, activable depuis la NavBar, mémorisé dans le navigateur
+- Formulaires, listes et boutons responsives et accessibles (labels, aria-labels, navigation clavier, focus visible)
+- Messages de succès/erreur accessibles (snackbar/toast avec rôle alert, aria-live, focus)
+- Composant Modal accessible avec focus trap (navigation clavier, fermeture ESC, focus automatique)
+- L'app est utilisable au clavier, agréable sur mobile/tablette, et prête pour tous les publics

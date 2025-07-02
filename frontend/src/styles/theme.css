@@ -1,5 +1,32 @@
+/* Thème clair par défaut */
+:root {
+  --color-bg: #fff8f0;
+  --color-text: #2e1c0e;
+  --color-primary: #2e7d32;
+  --color-secondary: #a86c2c;
+  --color-border: #e0c9a6;
+  --color-input-bg: #fff;
+  --color-input-border: #ccc;
+  --color-success: #2e7d32;
+  --color-error: #a86c2c;
+}
+
+[data-theme="dark"] {
+  --color-bg: #18120a;
+  --color-text: #f5e9d6;
+  --color-primary: #6ee7b7;
+  --color-secondary: #fbbf24;
+  --color-border: #3e2c1a;
+  --color-input-bg: #2e1c0e;
+  --color-input-border: #3e2c1a;
+  --color-success: #6ee7b7;
+  --color-error: #fbbf24;
+}
+
 body {
-  background: #f7f3ed;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background 0.2s, color 0.2s;
   font-family: 'Segoe UI', 'Arial', sans-serif;
   margin: 0;
   padding: 0;
@@ -66,7 +93,8 @@ body {
 .atelier-page {
   max-width: 600px;
   margin: 40px auto 0 auto;
-  background: #fff8f0;
+  background: var(--color-bg);
+  color: var(--color-text);
   border-radius: 18px;
   box-shadow: 0 4px 24px #e0c9a6;
   padding: 32px 24px;
@@ -97,4 +125,22 @@ body {
   color: #6d4c1c;
   margin: 0;
   font-size: 1rem;
+}
+
+input, textarea, select {
+  background: var(--color-input-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-input-border);
+  transition: background 0.2s, color 0.2s, border 0.2s;
+}
+
+button {
+  transition: background 0.2s, color 0.2s;
+}
+
+.snackbar-success {
+  background: var(--color-success) !important;
+}
+.snackbar-error {
+  background: var(--color-error) !important;
 } 
