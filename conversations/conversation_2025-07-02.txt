@@ -7,4 +7,20 @@
 - Intégration de express-validator pour la validation d’input sur toutes les routes sensibles (création/modification user, cours, formations, tests).
   - Middleware validate.js pour centraliser la gestion des erreurs de validation.
 - Ajout des routes de modification (PUT) pour formations et tests, avec validation.
-- Code beaucoup plus lisible, modulaire, et prêt à scaler. 
+- Code beaucoup plus lisible, modulaire, et prêt à scaler.
+
+[2025-07-02 - Optimisation frontend]
+
+- Audit rapide du frontend :
+  - Pages bien séparées, mais certains fichiers trop gros (ex : AdminCourses.jsx)
+  - Peu de hooks custom, logique souvent dans les pages
+  - Peu de factorisation avancée, peu de lazy loading
+- Découpage/factorisation :
+  - Extraction du formulaire de cours (CourseForm) et de la liste (CourseList) en composants réutilisables
+  - Création d’un hook custom (useCoursesAdmin) pour gérer tout le CRUD des cours côté admin
+  - Page AdminCourses ultra-lisible, logique déportée dans le hook
+- Prochaines étapes prévues :
+  - Appliquer la même logique aux formations et utilisateurs
+  - Mettre en place le lazy loading des pages
+  - Ajouter un composant de notifications global
+  - Uniformiser les styles et améliorer le responsive 

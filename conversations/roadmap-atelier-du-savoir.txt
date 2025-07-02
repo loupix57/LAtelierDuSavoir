@@ -1,0 +1,78 @@
+[2025-07-03 - Roadmap Atelier du Savoir]
+
+## À prioriser (Quick Wins & Impact fort)
+- Système de notifications (mail, in-app, push)
+- Suivi de progression visuel (badges, % avancée)
+- Validation d'input et sécurité (anti-bruteforce, captcha)
+- Dashboard admin/statistiques amélioré
+- Génération automatique de quiz à partir des cours
+- Responsive design et accessibilité (a11y)
+- Paiement en plusieurs fois / coupons promo
+
+## Expérience utilisateur & contenu
+- Système de commentaires/avis sur les cours
+- Favoris / wishlist de cours
+- Système de messagerie entre utilisateurs
+- Mode sombre/clair automatique
+- Personnalisation du profil (avatar, bio, réseaux sociaux)
+- Système de feedback rapide (satisfaction, bug report)
+- Système de lives/événements en direct
+- Quiz interactifs avec feedback immédiat
+- Système de prérequis/recommandations de parcours
+- Intégration de vidéos hébergées (YouTube, Vimeo, auto-hébergement)
+- Intégration calendrier (Google/Outlook)
+- FAQ dynamique et base de connaissances
+
+## Business & monétisation
+- Abonnements récurrents (mensuel/annuel)
+- Système d'affiliation/partenariat
+- Paiement en plusieurs fois
+- Factures téléchargeables
+- Marketplace de contenus (autres auteurs)
+- Blog intégré pour le SEO
+- Système de certification/badges officiels
+- Système de parrainage
+
+## Admin & analytics
+- Export CSV/Excel des utilisateurs, ventes, etc.
+- Gestion des remboursements
+- Gestion des coupons/promo codes
+- Système de rôles avancé (modérateurs, support, etc.)
+- Historique des actions admin (logs)
+
+## Automatisation & IA
+- Suggestions de cours personnalisées (reco IA)
+- Intégration d'un chatbot d'aide/contextuel
+- Génération automatique de résumés de cours
+- Correction automatique des tests
+- Génération de visuels/couvertures IA pour les cours
+
+## Technique & infrastructure
+- Tests automatisés (unitaires, end-to-end)
+- CI/CD (déploiement auto, lint, tests à chaque push)
+- Optimisation des requêtes SQL (index, pagination avancée)
+- Mise en cache (Redis, etc.) pour les endpoints lourds
+- Monitoring et alertes (Sentry, Datadog…)
+- Sauvegarde/restauration automatique de la BDD
+- Support multi-langue (i18n)
+- API publique/documentée (OpenAPI/Swagger)
+- Webhooks pour intégration externe
+
+## Sécurité
+- Double authentification (2FA)
+- Connexion par magic link (email)
+- SSO pour les entreprises
+- Limiter les tentatives de login (anti-bruteforce)
+- Logger les accès sensibles et les tentatives échouées
+- Chiffrer les données sensibles côté BDD
+- Audit de sécurité automatisé
+- Captcha sur les formulaires sensibles
+
+## Mobile & accessibilité
+- Version mobile/app dédiée (PWA ou native)
+- Navigation clavier et lecteurs d'écran
+- Responsive design ultra soigné
+- Améliorer l'accessibilité (a11y)
+
+---
+(Tu peux compléter, cocher ou réorganiser selon tes priorités du moment !) 
