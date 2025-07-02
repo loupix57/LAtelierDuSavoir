@@ -1,7 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const paymentController = require('../controllers/paymentController');
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY || 'sk_test_...');
+const { config } = require('../config');
+const stripe = require('stripe')(config.STRIPE_SECRET_KEY);
 const auth = require('../middlewares/auth');
 
 router.post('/', paymentController.create);
@@ -21,14 +22,14 @@ router.post('/checkout', auth, async (req, res) => {
             product_data: {
               name: courseTitle,
             },
-            unit_amount: Math.round(price * 100),
+            unit_amount: Math.round((price || config.COURSE_PRICE) * 100),
           },
           quantity: 1,
         },
       ],
       mode: 'payment',
-      success_url: `${process.env.FRONTEND_URL || 'http://localhost:5173'}/course/${courseId}?success=1`,
-      cancel_url: `${process.env.FRONTEND_URL || 'http://localhost:5173'}/course/${courseId}?canceled=1`,
+      success_url: `${config.FRONTEND_URL}/course/${courseId}?success=1`,
+      cancel_url: `${config.FRONTEND_URL}/course/${courseId}?canceled=1`,
       metadata: {
         userId: req.user.id,
         courseId,
@@ -41,12 +42,11 @@ router.post('/checkout', auth, async (req, res) => {
 });
 
 // Webhook Stripe pour débloquer le cours après paiement
-router.post('/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
-  const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY || 'sk_test_...');
+router.post('/webhook', require('express').raw({ type: 'application/json' }), async (req, res) => {
   let event;
   try {
     const sig = req.headers['stripe-signature'];
-    event = stripe.webhooks.constructEvent(req.body, sig, process.env.STRIPE_WEBHOOK_SECRET || 'whsec_...');
+    event = stripe.webhooks.constructEvent(req.body, sig, config.STRIPE_WEBHOOK_SECRET);
   } catch (err) {
     return res.status(400).send(`Webhook Error: ${err.message}`);
   }
