@@ -41,3 +41,9 @@
 - Plus de gestion manuelle des différences SQLite/Postgres : Sequelize s’occupe de tout.
 - Les relations (includes) sont prêtes à être exploitées dans les services et controllers.
 - Prochaine étape possible : adapter les controllers, ajouter UserCourse, ou aller plus loin sur les relations. 
+
+[2025-07-02 - Correction tests Sequelize]
+
+- Correction des tests unitaires pour les services backend :
+  - Ajout de la création d’un user avant de créer un course dans les tests de testService (évite les erreurs de clé étrangère)
+  - Tous les tests unitaires Sequelize passent désormais sans erreur 

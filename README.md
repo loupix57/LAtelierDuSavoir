@@ -29,6 +29,7 @@ npm run dev
 - Tous les modèles (User, Course, Chapter, Paragraph, Formation, Test...) sont déclarés en JS dans `backend/src/models/`
 - Les relations entre modèles sont gérées automatiquement
 - Plus besoin d'écrire du SQL à la main pour créer les tables : tout est synchronisé avec `node db/init.js`
+- **Astuce tests** : dans les tests unitaires, pense à créer les entités liées (user, course, etc.) avant de tester les relations, pour éviter les erreurs de clé étrangère.
 
 ## Paiement en ligne (Stripe)
 - Paiement sécurisé via Stripe Checkout

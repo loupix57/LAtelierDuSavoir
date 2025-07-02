@@ -4,6 +4,7 @@ const Chapter = require('./chapter');
 const Paragraph = require('./paragraph');
 const Formation = require('./formation');
 const Test = require('./test');
+const Payment = require('./payment');
 
 // Relations
 User.hasMany(Course, { foreignKey: 'created_by' });
@@ -21,4 +22,4 @@ Course.belongsTo(Formation, { foreignKey: 'formation_id' });
 Test.belongsTo(Course, { foreignKey: 'course_id' });
 Course.hasMany(Test, { foreignKey: 'course_id' });
 
-module.exports = { User, Course, Chapter, Paragraph, Formation, Test, sequelize }; 
+module.exports = { User, Course, Chapter, Paragraph, Formation, Test, Payment, sequelize }; 
