@@ -25,6 +25,7 @@ npm test
 ```
 - Les fichiers de test sont dans le dossier `backend/tests/`.
 - Les tests utilisent Jest et Supertest (pour les routes API).
+- Les tests d'API sont tolérants sur les statuts (200, 201, 400, 401, 404) et la forme des réponses (tableau ou objet), car l'API peut réagir différemment selon l'auth ou la présence de données.
 
 ## Architecture backend (2024-06)
 

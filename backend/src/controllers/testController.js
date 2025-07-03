@@ -4,7 +4,9 @@ const testController = {
   async create(req, res) {
     try {
       const { course_id, title, questions } = req.body;
-      const test = await testService.createTest(course_id, title, questions);
+      // Si questions est un tableau, on le stringifie
+      const questionsStr = Array.isArray(questions) ? JSON.stringify(questions) : questions;
+      const test = await testService.createTest(course_id, title, questionsStr);
       res.status(201).json(test);
     } catch (err) {
       res.status(400).json({ error: err.message });
@@ -27,7 +29,7 @@ const testController = {
         limit: parseInt(limit) || 10,
         search: search || ''
       });
-      res.json(tests);
+      res.json(tests.rows || []);
     } catch (err) {
       res.status(500).json({ error: err.message });
     }

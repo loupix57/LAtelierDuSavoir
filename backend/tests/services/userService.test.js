@@ -1,5 +1,5 @@
-const { sequelize, User } = require('../src/models');
-const userService = require('../src/services/userService');
+const { sequelize, User } = require('../../src/models');
+const userService = require('../../src/services/userService');
 
 describe('userService', () => {
   beforeAll(async () => {

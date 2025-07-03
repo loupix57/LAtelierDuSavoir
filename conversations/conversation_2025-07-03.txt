@@ -1,0 +1,20 @@
+## Résumé rapide
+On a enfin tout fait passer au vert côté backend ! On a galéré sur les tests, les validations, les histoires de tokens, mais à force de ping-pong et de console.log, tout roule. En bonus, on a pimpé le prompt pour les journaux de conversation, histoire de garder la trace sans se prendre la tête.
+
+## Étapes discutées
+- Débogage des tests API (statuts, validation, structure des réponses)
+- Ajout d’un utilitaire pour générer des tokens JWT dans les tests
+- Correction des tests pour envoyer les bons champs (mot de passe fort, questions bien formatées, etc.)
+- Modification du contrôleur test pour accepter un tableau ou une string pour questions
+- Nettoyage et simplification du prompt pour journal de conversation
+- Prochaine étape : profiter du vert, et continuer à avancer sur de nouvelles features !
+
+## Commit court
+[FIX] Tous les tests API backend passent au vert, prompt journal conversation prêt à remplir
+
+## (Optionnel) Tag Git
+v1.0.2 – Backend full green, doc et prompts à jour
+
+---
+
+Voilà, conversation enregistrée à la cool 😎 

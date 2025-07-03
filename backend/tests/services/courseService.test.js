@@ -1,5 +1,5 @@
-const { sequelize, Course, User } = require('../src/models');
-const courseService = require('../src/services/courseService');
+const { sequelize, Course, User } = require('../../src/models');
+const courseService = require('../../src/services/courseService');
 
 describe('courseService', () => {
   let user;

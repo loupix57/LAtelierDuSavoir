@@ -14,8 +14,6 @@ if (config.DATABASE.client === 'postgres') {
   db = new sqlite3.Database(dbPath, (err) => {
     if (err) {
       console.error('Erreur de connexion à SQLite:', err.message);
-    } else {
-      console.log(`Connecté à SQLite (${env}) :`, dbPath);
     }
   });
 }

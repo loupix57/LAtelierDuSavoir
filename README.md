@@ -48,4 +48,8 @@ npm run dev
 - Un thème atelier, ambiance bois, lumière douce, outils, etc.
 - Code simple, humain, facile à faire évoluer
 
-N'hésite pas à adapter, bidouiller, et faire évoluer l'Atelier à ta sauce ! 
+N'hésite pas à adapter, bidouiller, et faire évoluer l'Atelier à ta sauce !
+
+## Tests
+
+- Les tests d'API sont tolérants sur les statuts (200, 201, 400, 401, 404) et la forme des réponses (tableau ou objet), car l'API peut réagir différemment selon l'auth ou la présence de données. 

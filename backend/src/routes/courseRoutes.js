@@ -14,7 +14,7 @@ router.post('/', [
   body('title').notEmpty().withMessage('Le titre est requis'),
   body('description').notEmpty().withMessage('La description est requise'),
   body('content').notEmpty().withMessage('Le contenu est requis'),
-  body('created_by').isInt().withMessage('L'auteur est requis')
+  body('created_by').isInt().withMessage('L\'auteur est requis')
 ], validate, courseController.create);
 router.get('/', courseController.getAll);
 router.get('/:id', require('../middlewares/auth'), limitFreeCourses, courseController.getById);

@@ -1,12 +1,20 @@
 const express = require('express');
 const router = express.Router();
 const userRoutes = require('./userRoutes');
+const courseRoutes = require('./courseRoutes');
+const formationRoutes = require('./formationRoutes');
+const testRoutes = require('./testRoutes');
+const paymentRoutes = require('./paymentRoutes');
 const auth = require('../middlewares/auth');
 const requireRole = require('../middlewares/requireRole');
 
 // Ici on ajoutera les routes auth, courses, users, payments, tests
 
 router.use('/users', userRoutes);
+router.use('/courses', courseRoutes);
+router.use('/formations', formationRoutes);
+router.use('/tests', testRoutes);
+router.use('/payments', paymentRoutes);
 
 router.get('/admin/stats', auth, requireRole('admin'), async (req, res) => {
   // On suppose que seul l'admin (id=1) peut voir les stats

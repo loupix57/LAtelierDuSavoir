@@ -27,7 +27,7 @@ const formationController = {
         limit: parseInt(limit) || 10,
         search: search || ''
       });
-      res.json(formations);
+      res.json(formations.rows || []);
     } catch (err) {
       res.status(500).json({ error: err.message });
     }

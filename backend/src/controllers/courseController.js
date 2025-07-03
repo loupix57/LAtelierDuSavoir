@@ -35,7 +35,7 @@ const courseController = {
         limit: parseInt(limit) || 10,
         search: search || ''
       });
-      res.json(courses);
+      res.json(courses.rows || []);
     } catch (err) {
       res.status(500).json({ error: err.message });
     }

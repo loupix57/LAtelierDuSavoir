@@ -27,7 +27,7 @@ const paymentController = {
         limit: parseInt(limit) || 10,
         search: search || ''
       });
-      res.json(payments);
+      res.json(payments.rows || []);
     } catch (err) {
       res.status(500).json({ error: err.message });
     }

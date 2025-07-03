@@ -1,5 +1,5 @@
-const { sequelize, Formation } = require('../src/models');
-const formationService = require('../src/services/formationService');
+const { sequelize, Formation } = require('../../src/models');
+const formationService = require('../../src/services/formationService');
 
 describe('formationService', () => {
   beforeAll(async () => {

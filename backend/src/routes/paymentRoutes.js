@@ -5,7 +5,7 @@ const { config } = require('../config');
 const stripe = require('stripe')(config.STRIPE_SECRET_KEY);
 const auth = require('../middlewares/auth');
 
-router.post('/', paymentController.create);
+router.post('/', auth, paymentController.create);
 router.get('/', paymentController.getAll);
 router.get('/:id', paymentController.getById);
 
