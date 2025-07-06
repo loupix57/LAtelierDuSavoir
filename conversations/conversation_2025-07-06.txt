@@ -1,7 +1,7 @@
 # Conversation du 6 juillet 2025 - 02:52
 
 ## Résumé rapide
-On a corrigé les problèmes de build du frontend causés par la migration vers Chakra UI v3. Les composants comme FormControl, FormLabel, AlertIcon, Divider et Stat* ne sont plus exportés depuis le package principal et nécessitent des imports séparés.
+On a corrigé les problèmes de build du frontend causés par la migration vers Chakra UI v3, puis on est revenu à Chakra UI v2 pour la stabilité. On a ensuite créé un système complet de seeds pour peupler la base de données avec des données de test réalistes.
 
 ## Étapes discutées
 - Erreur de build initiale avec FormControl et AlertIcon dans Login.jsx
@@ -9,10 +9,10 @@ On a corrigé les problèmes de build du frontend causés par la migration vers 
 - Suppression des AlertIcon et Divider non disponibles dans v3
 - Correction des composants Stat* dans AdminStats.jsx (nécessite @chakra-ui/stat)
 - Installation de @chakra-ui/stat pour résoudre les dépendances manquantes
-- Build réussi sans erreur après toutes les corrections
-
-## Commit court
-[FIX] Correction des imports Chakra UI v3 pour le build frontend
-
-## (Optionnel) Tag Git
-v1.1.0 – Migration Chakra UI v3 + corrections build 
+- Problèmes persistants avec ChakraProvider dans v3
+- Retour à Chakra UI v2 pour la stabilité
+- Création d'un système de seeds modulaire (userSeeds, courseSeeds, formationSeeds, testSeeds)
+- Création du modèle FormationCourse pour la liaison many-to-many
+- Correction des noms de colonnes dans les seeds (course_id, formation_id, etc.)
+- Seeds fonctionnels avec 5 utilisateurs, 3 cours, 3 formations et 2 tests
+- Prochaine étape : déplacer la base SQLite dans backend/db et continuer le développement frontend
