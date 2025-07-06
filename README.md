@@ -68,6 +68,64 @@ npm run dev
 - 13 classes organisées par cycles scolaires
 - Données de test réalistes pour tous les modèles
 
+## Import de fichiers Markdown/HTML
+
+### Fonctionnalités d'import
+- **Import Markdown** : Fichiers .md et .markdown avec structure automatique
+- **Import HTML** : Fichiers .html et .htm (compatibilité avec l'existant)
+- **Upload multiple** : Import de plusieurs fichiers en une fois
+- **Catégorisation automatique** : Attribution de thème, niveau et classe
+- **Parsing intelligent** : Détection automatique des chapitres et paragraphes
+
+### Design Patterns utilisés
+- **Strategy Pattern** : Différents parsers selon le format
+- **Factory Pattern** : Création des parsers appropriés
+- **Builder Pattern** : Construction des objets Course
+- **Observer Pattern** : Suivi de progression en temps réel
+- **Template Method** : Workflow d'import standardisé
+
+### API d'import
+- **POST /api/import/upload** - Upload et import d'un fichier
+- **POST /api/import/upload-multiple** - Upload et import de plusieurs fichiers
+- **POST /api/import/from-path** - Import depuis un chemin de fichier
+- **GET /api/import/formats** - Formats supportés
+
+### Utilisation
+
+#### Via l'API
+```bash
+# Upload d'un fichier Markdown
+curl -X POST http://localhost:4000/api/import/upload \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -F "file=@cours-javascript.md" \
+  -F "theme=Informatique" \
+  -F "level=Intermédiaire" \
+  -F "grade=Supérieur"
+```
+
+#### Via le script de test
+```bash
+cd backend
+node scripts/test-import.js
+```
+
+### Format Markdown attendu
+```markdown
+# Titre du cours
+
+## Description
+Description du cours...
+
+## Premier chapitre
+Contenu du premier chapitre...
+
+## Deuxième chapitre
+Contenu du deuxième chapitre...
+
+### Sous-section
+Contenu de la sous-section...
+```
+
 ## Paiement en ligne (Stripe)
 - Paiement sécurisé via Stripe Checkout
 - Webhook pour débloquer automatiquement les cours après paiement
@@ -77,6 +135,7 @@ npm run dev
 - Interface admin pour gérer les cours, formations, utilisateurs, thèmes, niveaux et classes
 - Dashboard stats : inscrits, ventes, progression, etc. (avec graphiques)
 - Gestion complète des catégories avec couleurs et icônes
+- Interface d'import de fichiers Markdown/HTML
 
 ## L'esprit du projet
 
@@ -86,6 +145,7 @@ npm run dev
 - Un thème atelier, ambiance bois, lumière douce, outils, etc.
 - Code simple, humain, facile à faire évoluer
 - Catégorisation intelligente pour une meilleure expérience utilisateur
+- Import automatisé pour faciliter la création de contenu
 
 N'hésite pas à adapter, bidouiller, et faire évoluer l'Atelier à ta sauce !
 

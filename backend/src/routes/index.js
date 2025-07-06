@@ -8,6 +8,7 @@ const paymentRoutes = require('./paymentRoutes');
 const themeRoutes = require('./themeRoutes');
 const levelRoutes = require('./levelRoutes');
 const gradeRoutes = require('./gradeRoutes');
+const importRoutes = require('./importRoutes');
 const auth = require('../middlewares/auth');
 const requireRole = require('../middlewares/requireRole');
 
@@ -21,6 +22,7 @@ router.use('/payments', paymentRoutes);
 router.use('/themes', themeRoutes);
 router.use('/levels', levelRoutes);
 router.use('/grades', gradeRoutes);
+router.use('/import', importRoutes);
 
 router.get('/admin/stats', auth, requireRole('admin'), async (req, res) => {
   // On suppose que seul l'admin (id=1) peut voir les stats
