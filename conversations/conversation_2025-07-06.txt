@@ -1,0 +1,18 @@
+# Conversation du 6 juillet 2025 - 02:52
+
+## Résumé rapide
+On a corrigé les problèmes de build du frontend causés par la migration vers Chakra UI v3. Les composants comme FormControl, FormLabel, AlertIcon, Divider et Stat* ne sont plus exportés depuis le package principal et nécessitent des imports séparés.
+
+## Étapes discutées
+- Erreur de build initiale avec FormControl et AlertIcon dans Login.jsx
+- Correction des imports pour Chakra UI v3 : FormControl/FormLabel depuis @chakra-ui/form-control
+- Suppression des AlertIcon et Divider non disponibles dans v3
+- Correction des composants Stat* dans AdminStats.jsx (nécessite @chakra-ui/stat)
+- Installation de @chakra-ui/stat pour résoudre les dépendances manquantes
+- Build réussi sans erreur après toutes les corrections
+
+## Commit court
+[FIX] Correction des imports Chakra UI v3 pour le build frontend
+
+## (Optionnel) Tag Git
+v1.1.0 – Migration Chakra UI v3 + corrections build 

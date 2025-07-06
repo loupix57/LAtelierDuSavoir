@@ -1,11 +1,27 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import {
+  Box,
+  Heading,
+  Input,
+  Button,
+  VStack,
+  Text,
+  Alert,
+  Container
+} from '@chakra-ui/react';
+import { FormControl, FormLabel } from '@chakra-ui/form-control';
 
 export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  // Dark mode maison (on lit le localStorage)
+  const darkMode = typeof window !== 'undefined' && window.localStorage.getItem('theme') === 'dark';
+  const bg = darkMode ? '#232323' : '#fff';
+  const borderColor = darkMode ? '#3e2c1a' : '#e0c9a6';
 
   const handleChange = e => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -36,35 +52,77 @@ export default function Login() {
   };
 
   return (
-    <div className="atelier-page">
-      <h2>Connexion</h2>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={form.email}
-          onChange={handleChange}
-          required
-          style={{ padding: '8px', borderRadius: '8px', border: '1px solid #e0c9a6', width: '80%' }}
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Mot de passe"
-          value={form.password}
-          onChange={handleChange}
-          required
-          style={{ padding: '8px', borderRadius: '8px', border: '1px solid #e0c9a6', width: '80%' }}
-        />
-        <button type="submit" disabled={loading} style={{ padding: '10px 24px', borderRadius: '8px', border: 'none', background: '#e7cfa4', color: '#6d4c1c', fontWeight: 'bold', cursor: loading ? 'not-allowed' : 'pointer' }}>
-          {loading ? 'Connexion...' : 'Se connecter'}
-        </button>
-      </form>
-      <Link to="/forgot-password" style={{ marginTop: 18, color: '#a86c2c', textDecoration: 'underline', fontSize: '1rem' }}>
-        Mot de passe oublié ?
-      </Link>
-      {message && <p style={{ marginTop: 18, color: message.includes('réussie') ? '#2e7d32' : '#a86c2c' }}>{message}</p>}
-    </div>
+    <Box bg="gray.50" minH="100vh" py={8}>
+      <Container maxW="container.sm">
+        <Box
+          bg={bg}
+          p={8}
+          borderRadius="xl"
+          boxShadow="lg"
+          border="1px"
+          borderColor={borderColor}
+        >
+          <VStack spacing={6}>
+            <Heading color="orange.600" textAlign="center">
+              Connexion
+            </Heading>
+            
+            <form onSubmit={handleSubmit} style={{ width: '100%' }}>
+              <VStack spacing={4}>
+                <FormControl isRequired>
+                  <FormLabel>Email</FormLabel>
+                  <Input
+                    type="email"
+                    name="email"
+                    placeholder="votre@email.com"
+                    value={form.email}
+                    onChange={handleChange}
+                    size="lg"
+                  />
+                </FormControl>
+                
+                <FormControl isRequired>
+                  <FormLabel>Mot de passe</FormLabel>
+                  <Input
+                    type="password"
+                    name="password"
+                    placeholder="Votre mot de passe"
+                    value={form.password}
+                    onChange={handleChange}
+                    size="lg"
+                  />
+                </FormControl>
+                
+                <Button
+                  type="submit"
+                  colorScheme="orange"
+                  size="lg"
+                  w="full"
+                  isLoading={loading}
+                  loadingText="Connexion..."
+                >
+                  Se connecter
+                </Button>
+              </VStack>
+            </form>
+            
+            <Link to="/forgot-password">
+              <Text color="orange.500" textDecoration="underline" fontSize="sm">
+                Mot de passe oublié ?
+              </Text>
+            </Link>
+            
+            {message && (
+              <Alert
+                status={message.includes('réussie') ? 'success' : 'error'}
+                borderRadius="md"
+              >
+                {message}
+              </Alert>
+            )}
+          </VStack>
+        </Box>
+      </Container>
+    </Box>
   );
 } 

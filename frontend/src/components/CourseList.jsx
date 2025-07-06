@@ -1,19 +1,69 @@
 import React from 'react';
+import {
+  VStack,
+  HStack,
+  Text,
+  Button,
+  Box
+} from '@chakra-ui/react';
 
 export default function CourseList({ courses, onEdit, onDelete, loading }) {
-  if (loading) return <p>Chargement...</p>;
+  // Dark mode maison (on lit le localStorage)
+  const darkMode = typeof window !== 'undefined' && window.localStorage.getItem('theme') === 'dark';
+  const borderColor = darkMode ? '#3e2c1a' : '#e0c9a6';
+
+  if (loading) {
+    return (
+      <Box textAlign="center" py={8}>
+        <Text fontSize="2xl" mb={4}>⏳</Text>
+        <Text color="gray.600">Chargement...</Text>
+      </Box>
+    );
+  }
+
   return (
-    <ul style={{ listStyle: 'none', padding: 0, width: '100%' }}>
-      {courses.map(c => (
-        <li key={c.id} style={{ marginBottom: 16, borderBottom: '1px solid #e0c9a6', paddingBottom: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <span style={{ fontWeight: 600 }}>{c.title}</span>
-          <span style={{ color: '#6d4c1c', fontSize: 15 }}>{c.description}</span>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 4 }}>
-            <button onClick={() => onEdit(c)} aria-label={`Modifier ${c.title}`} style={{ color: '#2e7d32', background: 'none', border: '1px solid #2e7d32', borderRadius: 4, padding: '4px 12px', cursor: 'pointer', outline: 'none' }}>Modifier</button>
-            <button onClick={() => onDelete(c.id)} aria-label={`Supprimer ${c.title}`} style={{ color: '#a86c2c', background: 'none', border: '1px solid #a86c2c', borderRadius: 4, padding: '4px 12px', cursor: 'pointer', outline: 'none' }}>Supprimer</button>
-          </div>
-        </li>
+    <VStack spacing={4} align="stretch" w="full">
+      {courses.map(course => (
+        <Box
+          key={course.id}
+          p={4}
+          border="1px"
+          borderColor={borderColor}
+          borderRadius="md"
+          bg="white"
+          _hover={{ bg: 'gray.50' }}
+          transition="all 0.2s"
+        >
+          <VStack align="stretch" spacing={3}>
+            <Text fontWeight="bold" fontSize="lg" color="orange.600">
+              {course.title}
+            </Text>
+            <Text color="gray.600" fontSize="sm">
+              {course.description}
+            </Text>
+            <HStack spacing={3} pt={2}>
+              <Button
+                size="sm"
+                colorScheme="green"
+                variant="outline"
+                onClick={() => onEdit(course)}
+                aria-label={`Modifier ${course.title}`}
+              >
+                Modifier
+              </Button>
+              <Button
+                size="sm"
+                colorScheme="red"
+                variant="outline"
+                onClick={() => onDelete(course.id)}
+                aria-label={`Supprimer ${course.title}`}
+              >
+                Supprimer
+              </Button>
+            </HStack>
+          </VStack>
+        </Box>
       ))}
-    </ul>
+    </VStack>
   );
 } 

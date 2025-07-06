@@ -1,6 +1,6 @@
-# Prompt pour journal de conversation CodeHaven
+# Prompt pour journal de conversation
 
-À chaque étape importante, copie ce prompt et remplis-le dans un nouveau fichier `conversations/conversation_YYYY-MM-DD.md` :
+À chaque étape importante, copie ce prompt et remplis-le dans un nouveau fichier `conversations/conversation_YYYY-MM-DD.txt` :
 
 ---
 

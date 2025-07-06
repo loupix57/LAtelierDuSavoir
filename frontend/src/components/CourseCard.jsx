@@ -1,17 +1,38 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import '../styles/theme.css';
+import { Box, Heading, Text } from '@chakra-ui/react';
 
 export default function CourseCard({ id, title, description }) {
   const navigate = useNavigate();
+
+  // Dark mode maison (on lit le localStorage)
+  const darkMode = typeof window !== 'undefined' && window.localStorage.getItem('theme') === 'dark';
+  const bg = darkMode ? '#232323' : '#fff8f0';
+  const borderColor = darkMode ? '#3e2c1a' : '#e0c9a6';
+  const hoverBg = darkMode ? '#3e2c1a' : '#f3d6b3';
+
   return (
-    <div
-      className="atelier-course-card"
+    <Box
+      bg={bg}
+      p={6}
+      borderRadius="lg"
+      border="1px"
+      borderColor={borderColor}
+      cursor="pointer"
+      transition="all 0.2s"
+      _hover={{
+        bg: hoverBg,
+        transform: 'translateY(-2px)',
+        boxShadow: 'lg'
+      }}
       onClick={() => navigate(`/course/${id}`)}
-      style={{ cursor: 'pointer' }}
     >
-      <h3>{title}</h3>
-      <p>{description}</p>
-    </div>
+      <Heading size="md" color="orange.600" mb={3}>
+        {title}
+      </Heading>
+      <Text color="gray.600" noOfLines={3}>
+        {description}
+      </Text>
+    </Box>
   );
 } 

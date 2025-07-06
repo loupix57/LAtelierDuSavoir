@@ -1,9 +1,25 @@
 import React, { useState } from 'react';
+import {
+  Box,
+  Heading,
+  Input,
+  Button,
+  VStack,
+  Text,
+  Alert,
+  Container
+} from '@chakra-ui/react';
+import { FormControl, FormLabel } from '@chakra-ui/form-control';
 
 export default function Signup() {
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
+
+  // Dark mode maison (on lit le localStorage)
+  const darkMode = typeof window !== 'undefined' && window.localStorage.getItem('theme') === 'dark';
+  const bg = darkMode ? '#232323' : '#fff';
+  const borderColor = darkMode ? '#3e2c1a' : '#e0c9a6';
 
   const handleChange = e => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -24,7 +40,7 @@ export default function Signup() {
         setMessage('Inscription réussie ! Tu peux te connecter.');
         setForm({ name: '', email: '', password: '' });
       } else {
-        setMessage(data.error || 'Erreur lors de l’inscription');
+        setMessage(data.error || 'Erreur lors de l\'inscription');
       }
     } catch (err) {
       setMessage('Erreur réseau');
@@ -33,40 +49,83 @@ export default function Signup() {
   };
 
   return (
-    <div className="atelier-page">
-      <h2>Inscription</h2>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Ton prénom (optionnel)"
-          value={form.name}
-          onChange={handleChange}
-          style={{ padding: '8px', borderRadius: '8px', border: '1px solid #e0c9a6', width: '80%' }}
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={form.email}
-          onChange={handleChange}
-          required
-          style={{ padding: '8px', borderRadius: '8px', border: '1px solid #e0c9a6', width: '80%' }}
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Mot de passe"
-          value={form.password}
-          onChange={handleChange}
-          required
-          style={{ padding: '8px', borderRadius: '8px', border: '1px solid #e0c9a6', width: '80%' }}
-        />
-        <button type="submit" disabled={loading} style={{ padding: '10px 24px', borderRadius: '8px', border: 'none', background: '#e7cfa4', color: '#6d4c1c', fontWeight: 'bold', cursor: loading ? 'not-allowed' : 'pointer' }}>
-          {loading ? 'Inscription...' : 'S’inscrire'}
-        </button>
-      </form>
-      {message && <p style={{ marginTop: 18, color: message.includes('réussie') ? '#2e7d32' : '#a86c2c' }}>{message}</p>}
-    </div>
+    <Box bg="gray.50" minH="100vh" py={8}>
+      <Container maxW="container.sm">
+        <Box
+          bg={bg}
+          p={8}
+          borderRadius="xl"
+          boxShadow="lg"
+          border="1px"
+          borderColor={borderColor}
+        >
+          <VStack spacing={6}>
+            <Heading color="orange.600" textAlign="center">
+              Inscription
+            </Heading>
+            
+            <form onSubmit={handleSubmit} style={{ width: '100%' }}>
+              <VStack spacing={4}>
+                <FormControl>
+                  <FormLabel>Prénom (optionnel)</FormLabel>
+                  <Input
+                    type="text"
+                    name="name"
+                    placeholder="Ton prénom"
+                    value={form.name}
+                    onChange={handleChange}
+                    size="lg"
+                  />
+                </FormControl>
+                
+                <FormControl isRequired>
+                  <FormLabel>Email</FormLabel>
+                  <Input
+                    type="email"
+                    name="email"
+                    placeholder="votre@email.com"
+                    value={form.email}
+                    onChange={handleChange}
+                    size="lg"
+                  />
+                </FormControl>
+                
+                <FormControl isRequired>
+                  <FormLabel>Mot de passe</FormLabel>
+                  <Input
+                    type="password"
+                    name="password"
+                    placeholder="Votre mot de passe"
+                    value={form.password}
+                    onChange={handleChange}
+                    size="lg"
+                  />
+                </FormControl>
+                
+                <Button
+                  type="submit"
+                  colorScheme="orange"
+                  size="lg"
+                  w="full"
+                  isLoading={loading}
+                  loadingText="Inscription..."
+                >
+                  S'inscrire
+                </Button>
+              </VStack>
+            </form>
+            
+            {message && (
+              <Alert
+                status={message.includes('réussie') ? 'success' : 'error'}
+                borderRadius="md"
+              >
+                {message}
+              </Alert>
+            )}
+          </VStack>
+        </Box>
+      </Container>
+    </Box>
   );
 } 

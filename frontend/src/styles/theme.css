@@ -9,6 +9,11 @@
   --color-input-border: #ccc;
   --color-success: #2e7d32;
   --color-error: #a86c2c;
+  --color-navbar-bg: #e7cfa4;
+  --color-navbar-shadow: #e0c9a6;
+  --color-card-bg: #f7e7d3;
+  --color-card-shadow: #e0c9a6;
+  --color-card-hover: #f3d6b3;
 }
 
 [data-theme="dark"] {
@@ -21,6 +26,11 @@
   --color-input-border: #3e2c1a;
   --color-success: #6ee7b7;
   --color-error: #fbbf24;
+  --color-navbar-bg: #2e1c0e;
+  --color-navbar-shadow: #3e2c1a;
+  --color-card-bg: #2e1c0e;
+  --color-card-shadow: #3e2c1a;
+  --color-card-hover: #3e2c1a;
 }
 
 body {
@@ -30,21 +40,112 @@ body {
   font-family: 'Segoe UI', 'Arial', sans-serif;
   margin: 0;
   padding: 0;
+  min-height: 100vh;
+}
+
+.atelier-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-navbar-bg);
+  padding: 18px 32px;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 2px 8px var(--color-navbar-shadow);
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 10;
+}
+
+.atelier-logo {
+  font-family: 'Caveat', cursive, 'Segoe UI', 'Arial', sans-serif;
+  color: var(--color-secondary);
+  font-size: 2rem;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.atelier-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.atelier-links a {
+  color: #6d4c1c;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: color 0.2s;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.atelier-links a:hover, .atelier-links a:focus {
+  color: var(--color-secondary);
+  background: #f3e2c2;
+  outline: none;
+}
+
+.atelier-links button {
+  margin-left: 8px;
+}
+
+/* Menu burger mobile */
+.atelier-burger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--color-text);
+  cursor: pointer;
+  margin-left: 12px;
+}
+
+@media (max-width: 700px) {
+  .atelier-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 10px;
+    border-radius: 0 0 12px 12px;
+  }
+  .atelier-logo {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+  .atelier-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    margin-top: 6px;
+  }
+  .atelier-links a, .atelier-links button {
+    width: 100%;
+    text-align: left;
+    padding: 10px 0;
+    font-size: 1.1rem;
+  }
+  .atelier-burger {
+    display: block;
+    position: absolute;
+    top: 16px;
+    right: 18px;
+  }
 }
 
 .atelier-home {
   max-width: 600px;
   margin: 60px auto 0 auto;
-  background: #fff8f0;
+  background: var(--color-bg);
   border-radius: 18px;
-  box-shadow: 0 4px 24px #e0c9a6;
+  box-shadow: 0 4px 24px var(--color-card-shadow);
   padding: 40px 30px;
   text-align: center;
+  transition: box-shadow 0.2s, background 0.2s;
 }
 
 .atelier-home h1 {
   font-family: 'Caveat', cursive, 'Segoe UI', 'Arial', sans-serif;
-  color: #a86c2c;
+  color: var(--color-secondary);
   font-size: 2.8rem;
   margin-bottom: 10px;
 }
@@ -60,34 +161,19 @@ body {
   margin: 0 10px;
 }
 
-.atelier-navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #e7cfa4;
-  padding: 18px 32px;
-  border-radius: 0 0 18px 18px;
-  box-shadow: 0 2px 8px #e0c9a6;
-  margin-bottom: 30px;
-}
-
-.atelier-logo {
-  font-family: 'Caveat', cursive, 'Segoe UI', 'Arial', sans-serif;
-  color: #a86c2c;
+@media (max-width: 700px) {
+  .atelier-home {
+    max-width: 98vw;
+    margin: 24px 1vw 0 1vw;
+    padding: 18px 6vw;
+    border-radius: 10px;
+  }
+  .atelier-home h1 {
   font-size: 2rem;
-  text-decoration: none;
-}
-
-.atelier-links a {
-  color: #6d4c1c;
-  text-decoration: none;
-  margin-left: 22px;
-  font-size: 1.1rem;
-  transition: color 0.2s;
-}
-
-.atelier-links a:hover {
-  color: #a86c2c;
+  }
+  .atelier-ambiance span {
+    font-size: 1.5rem;
+  }
 }
 
 .atelier-page {
@@ -96,27 +182,42 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   border-radius: 18px;
-  box-shadow: 0 4px 24px #e0c9a6;
+  box-shadow: 0 4px 24px var(--color-card-shadow);
   padding: 32px 24px;
   text-align: center;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+
+@media (max-width: 700px) {
+  .atelier-page {
+    max-width: 98vw;
+    margin: 18px 1vw 0 1vw;
+    padding: 14px 4vw;
+    border-radius: 10px;
+  }
 }
 
 .atelier-course-card {
-  background: #f7e7d3;
+  background: var(--color-card-bg);
   border-radius: 12px;
-  box-shadow: 0 2px 8px #e0c9a6;
+  box-shadow: 0 2px 8px var(--color-card-shadow);
   padding: 18px 20px;
   margin-bottom: 18px;
   text-align: left;
-  transition: box-shadow 0.2s;
+  transition: box-shadow 0.2s, background 0.2s;
+  cursor: pointer;
+  border: 1px solid transparent;
 }
 
-.atelier-course-card:hover {
+.atelier-course-card:hover, .atelier-course-card:focus {
   box-shadow: 0 4px 16px #c9a97a;
+  background: var(--color-card-hover);
+  border: 1px solid var(--color-secondary);
+  outline: none;
 }
 
 .atelier-course-card h3 {
-  color: #a86c2c;
+  color: var(--color-secondary);
   margin: 0 0 8px 0;
   font-size: 1.3rem;
 }
@@ -127,15 +228,44 @@ body {
   font-size: 1rem;
 }
 
+@media (max-width: 700px) {
+  .atelier-course-card {
+    padding: 12px 8px;
+    font-size: 0.98rem;
+    border-radius: 8px;
+  }
+  .atelier-course-card h3 {
+    font-size: 1.1rem;
+  }
+}
+
 input, textarea, select {
   background: var(--color-input-bg);
   color: var(--color-text);
   border: 1px solid var(--color-input-border);
   transition: background 0.2s, color 0.2s, border 0.2s;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 1rem;
+  margin-bottom: 12px;
 }
 
 button {
   transition: background 0.2s, color 0.2s;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  border: none;
+  background: var(--color-primary);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+button:hover, button:focus {
+  background: var(--color-secondary);
+  color: #fff;
+  outline: none;
 }
 
 .snackbar-success {
