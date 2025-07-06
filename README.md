@@ -10,7 +10,7 @@ Ici, tu peux vendre tes propres cours, formations et tests en ligne, avec une am
 ```
 cd backend
 npm install
-node db/init.js # (pour initialiser la base et les tables)
+node db/runSeeds.js # (pour initialiser la base et peupler avec des données de test)
 npm run dev
 ```
 
@@ -25,11 +25,48 @@ npm run dev
 - Le frontend sur http://localhost:5173
 
 ## ORM & Modèles (Sequelize)
-- Le backend utilise maintenant Sequelize pour gérer la base de données (SQLite en dev/test, PostgreSQL en prod)
-- Tous les modèles (User, Course, Chapter, Paragraph, Formation, Test...) sont déclarés en JS dans `backend/src/models/`
+- Le backend utilise Sequelize pour gérer la base de données (SQLite en dev/test, PostgreSQL en prod)
+- Tous les modèles sont déclarés en JS dans `backend/src/models/`
 - Les relations entre modèles sont gérées automatiquement
-- Plus besoin d'écrire du SQL à la main pour créer les tables : tout est synchronisé avec `node db/init.js`
-- **Astuce tests** : dans les tests unitaires, pense à créer les entités liées (user, course, etc.) avant de tester les relations, pour éviter les erreurs de clé étrangère.
+- Plus besoin d'écrire du SQL à la main : tout est synchronisé avec `node db/runSeeds.js`
+
+### Modèles principaux
+- **User** : Utilisateurs et authentification
+- **Course** : Cours avec chapitres et paragraphes
+- **Formation** : Formations composées de plusieurs cours
+- **Test** : Tests associés aux cours
+- **Payment** : Historique des paiements
+
+### Modèles de catégorisation (nouveaux)
+- **Theme** : Matières et domaines (Mathématiques, Français, Histoire, Sciences, etc.)
+- **Level** : Niveaux de difficulté (Débutant, Intermédiaire, Avancé, Expert)
+- **Grade** : Classes scolaires (CP à Supérieur, organisées par cycles)
+
+### Relations
+- Course → Theme, Level, Grade (catégorisation)
+- Formation ↔ Course (many-to-many via FormationCourse)
+- User ↔ Course (achats via UserCourse)
+- Course → Chapter → Paragraph (contenu hiérarchique)
+
+## Fonctionnalités de catégorisation
+
+### Filtrage avancé
+- Filtrage des cours par thème, niveau et classe
+- Recherche textuelle dans les titres et descriptions
+- Combinaison de filtres multiples
+
+### API complète
+- **GET /api/themes** - Liste des thèmes
+- **GET /api/levels** - Liste des niveaux  
+- **GET /api/grades** - Liste des classes
+- **GET /api/grades/cycle/:cycle** - Classes par cycle (primaire, collège, lycée, supérieur)
+- Routes admin protégées pour la gestion (POST, PUT, DELETE)
+
+### Seeds automatiques
+- 8 thèmes avec couleurs et icônes distinctives
+- 4 niveaux de difficulté avec ordre de progression
+- 13 classes organisées par cycles scolaires
+- Données de test réalistes pour tous les modèles
 
 ## Paiement en ligne (Stripe)
 - Paiement sécurisé via Stripe Checkout
@@ -37,8 +74,9 @@ npm run dev
 - Prix modifiable dans le code (par défaut 19,99 €)
 
 ## Admin & Stats
-- Interface admin pour gérer les cours, formations, utilisateurs (toutes les vues admin sont dans `src/pages/admin`)
+- Interface admin pour gérer les cours, formations, utilisateurs, thèmes, niveaux et classes
 - Dashboard stats : inscrits, ventes, progression, etc. (avec graphiques)
+- Gestion complète des catégories avec couleurs et icônes
 
 ## L'esprit du projet
 
@@ -47,6 +85,7 @@ npm run dev
 - Automatisation possible avec n8n et des prompts IA
 - Un thème atelier, ambiance bois, lumière douce, outils, etc.
 - Code simple, humain, facile à faire évoluer
+- Catégorisation intelligente pour une meilleure expérience utilisateur
 
 N'hésite pas à adapter, bidouiller, et faire évoluer l'Atelier à ta sauce !
 

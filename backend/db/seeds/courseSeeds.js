@@ -1,4 +1,4 @@
-const { Course, Chapter, Paragraph, FormationCourse, UserCourse } = require('../../src/models');
+const { Course, Chapter, Paragraph, FormationCourse, UserCourse, Theme, Level, Grade } = require('../../src/models');
 
 const courseSeeds = async () => {
   try {
@@ -9,6 +9,18 @@ const courseSeeds = async () => {
     await Chapter.destroy({ where: {} });
     await Course.destroy({ where: {} });
 
+    // Récupérer les thèmes, niveaux et classes
+    const informatiqueTheme = await Theme.findOne({ where: { name: 'Informatique' } });
+    const languesTheme = await Theme.findOne({ where: { name: 'Langues' } });
+    
+    const debutantLevel = await Level.findOne({ where: { name: 'Débutant' } });
+    const intermediaireLevel = await Level.findOne({ where: { name: 'Intermédiaire' } });
+    const avanceLevel = await Level.findOne({ where: { name: 'Avancé' } });
+    
+    const college4eme = await Grade.findOne({ where: { name: '4ème' } });
+    const college3eme = await Grade.findOne({ where: { name: '3ème' } });
+    const lycee2nde = await Grade.findOne({ where: { name: '2nde' } });
+
     // Cours 1: Introduction au JavaScript
     const jsCourse = await Course.create({
       title: 'Introduction au JavaScript',
@@ -16,7 +28,10 @@ const courseSeeds = async () => {
       content: 'Un cours complet pour débuter en JavaScript',
       price: 29.99,
       duration: 120, // minutes
-      level: 'débutant'
+      level: 'débutant',
+      theme_id: informatiqueTheme.id,
+      level_id: debutantLevel.id,
+      grade_id: college4eme.id
     });
 
     console.log('Cours JavaScript créé avec ID:', jsCourse.id);
@@ -59,7 +74,10 @@ const courseSeeds = async () => {
       content: 'Découvrez React et ses concepts fondamentaux',
       price: 39.99,
       duration: 180,
-      level: 'intermédiaire'
+      level: 'intermédiaire',
+      theme_id: informatiqueTheme.id,
+      level_id: intermediaireLevel.id,
+      grade_id: college3eme.id
     });
 
     console.log('Cours React créé avec ID:', reactCourse.id);
@@ -83,7 +101,10 @@ const courseSeeds = async () => {
       content: 'Créez des serveurs web avec Node.js et Express',
       price: 49.99,
       duration: 240,
-      level: 'avancé'
+      level: 'avancé',
+      theme_id: informatiqueTheme.id,
+      level_id: avanceLevel.id,
+      grade_id: lycee2nde.id
     });
 
     console.log('Cours Node.js créé avec ID:', nodeCourse.id);
