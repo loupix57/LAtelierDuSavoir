@@ -14,23 +14,27 @@ export default function CourseCard({ id, title, description }) {
   return (
     <Box
       bg={bg}
-      p={6}
+      p={{ base: 4, md: 6 }}
       borderRadius="lg"
       border="1px"
       borderColor={borderColor}
       cursor="pointer"
       transition="all 0.2s"
+      maxW={{ base: '100%', sm: '350px', md: '400px' }}
+      w="100%"
       _hover={{
         bg: hoverBg,
         transform: 'translateY(-2px)',
         boxShadow: 'lg'
       }}
       onClick={() => navigate(`/course/${id}`)}
+      boxShadow={{ base: 'sm', md: 'md' }}
+      m="auto"
     >
-      <Heading size="md" color="orange.600" mb={3}>
+      <Heading size={{ base: 'sm', md: 'md' }} color="orange.600" mb={3} noOfLines={2}>
         {title}
       </Heading>
-      <Text color="gray.600" noOfLines={3}>
+      <Text color="gray.600" noOfLines={3} fontSize={{ base: 'sm', md: 'md' }}>
         {description}
       </Text>
     </Box>

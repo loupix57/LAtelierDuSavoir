@@ -7,7 +7,8 @@ import {
   HStack,
   Button,
   Text,
-  Container
+  Container,
+  SimpleGrid
 } from '@chakra-ui/react';
 import CourseCard from '../components/CourseCard';
 
@@ -41,10 +42,10 @@ export default function Catalogue() {
   };
 
   return (
-    <Box bg={bg} minH="100vh" py={8}>
-      <Container maxW="container.lg">
-        <VStack spacing={8}>
-          <Heading color="orange.600" textAlign="center">
+    <Box bg={bg} minH="100vh" py={{ base: 6, md: 10 }}>
+      <Container minW={{ base: '100%', md: 'container.md' }} px={{ base: 4, md: 8 }}>
+        <VStack spacing={8} align="stretch">
+          <Heading color="orange.600" textAlign="center" fontSize={{ base: 'xl', md: '2xl' }}>
             Catalogue des cours
           </Heading>
           
@@ -57,6 +58,7 @@ export default function Catalogue() {
             bg="white"
             borderColor="orange.200"
             _focus={{ borderColor: 'orange.400', boxShadow: 'outline' }}
+            alignSelf="center"
           />
 
           {loading ? (
@@ -70,7 +72,7 @@ export default function Catalogue() {
             </Box>
           ) : (
             <>
-              <VStack spacing={4} w="full">
+              <SimpleGrid columns={{ base: 1, sm: 2, md: 3 }} spacing={8} w="full">
                 {courses.map(course => (
                   <CourseCard 
                     key={course.id} 
@@ -79,9 +81,9 @@ export default function Catalogue() {
                     description={course.description} 
                   />
                 ))}
-              </VStack>
+              </SimpleGrid>
               
-              <HStack spacing={4} mt={8}>
+              <HStack spacing={4} mt={8} justify="center">
                 <Button
                   onClick={() => setPage(p => Math.max(1, p - 1))}
                   disabled={page === 1}

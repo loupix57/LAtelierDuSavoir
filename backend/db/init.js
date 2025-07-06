@@ -1,4 +1,5 @@
 const { User, Course, Chapter, Paragraph, Formation, Test, sequelize } = require('../src/models');
+const db = require('../src/config');
 
 (async () => {
   try {
@@ -16,6 +17,21 @@ const { User, Course, Chapter, Paragraph, Formation, Test, sequelize } = require
     console.log('Table Formation synchronisée !');
     await Test.sync();
     console.log('Table Test synchronisée !');
+
+    // Création de la table user_courses si elle n'existe pas (pour SQLite)
+    db.run(`CREATE TABLE IF NOT EXISTS user_courses (
+      user_id INTEGER NOT NULL,
+      course_id INTEGER NOT NULL,
+      progress INTEGER DEFAULT 0,
+      PRIMARY KEY (user_id, course_id)
+    )`, (err) => {
+      if (err) {
+        console.error('Erreur création table user_courses:', err.message);
+      } else {
+        console.log('Table user_courses synchronisée !');
+      }
+    });
+
     console.log('Toutes les tables sont synchronisées !');
     process.exit(0);
   } catch (err) {

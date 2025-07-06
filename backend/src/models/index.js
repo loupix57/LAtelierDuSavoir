@@ -6,6 +6,7 @@ const Formation = require('./formation');
 const Test = require('./test');
 const Payment = require('./payment');
 const FormationCourse = require('./formationCourse');
+const UserCourse = require('./userCourse');
 
 // Relations
 User.hasMany(Course, { foreignKey: 'created_by' });
@@ -21,7 +22,11 @@ Paragraph.belongsTo(Chapter, { foreignKey: 'chapter_id' });
 Formation.belongsToMany(Course, { through: FormationCourse, foreignKey: 'formation_id', otherKey: 'course_id' });
 Course.belongsToMany(Formation, { through: FormationCourse, foreignKey: 'course_id', otherKey: 'formation_id' });
 
+// Table de liaison User <-> Course (achats)
+User.belongsToMany(Course, { through: UserCourse, foreignKey: 'user_id', otherKey: 'course_id' });
+Course.belongsToMany(User, { through: UserCourse, foreignKey: 'course_id', otherKey: 'user_id' });
+
 Test.belongsTo(Course, { foreignKey: 'course_id' });
 Course.hasMany(Test, { foreignKey: 'course_id' });
 
-module.exports = { User, Course, Chapter, Paragraph, Formation, Test, Payment, FormationCourse, sequelize }; 
+module.exports = { User, Course, Chapter, Paragraph, Formation, Test, Payment, FormationCourse, UserCourse, sequelize }; 

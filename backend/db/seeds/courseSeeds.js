@@ -1,8 +1,10 @@
-const { Course, Chapter, Paragraph } = require('../../src/models');
+const { Course, Chapter, Paragraph, FormationCourse, UserCourse } = require('../../src/models');
 
 const courseSeeds = async () => {
   try {
-    // Supprimer les données existantes
+    // Supprimer d'abord les liaisons pour éviter les contraintes d'intégrité
+    await UserCourse.destroy({ where: {} });
+    await FormationCourse.destroy({ where: {} });
     await Paragraph.destroy({ where: {} });
     await Chapter.destroy({ where: {} });
     await Course.destroy({ where: {} });

@@ -9,9 +9,11 @@ export const SnackbarContext = createContext();
 
 const Home = lazy(() => import('./pages/Home'));
 const Catalogue = lazy(() => import('./pages/Catalogue'));
+const CourseDetail = lazy(() => import('./pages/CourseDetail'));
 const Login = lazy(() => import('./pages/Login'));
-const Profile = lazy(() => import('./pages/Profile'));
 const Signup = lazy(() => import('./pages/Signup'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const Profile = lazy(() => import('./pages/Profile'));
 const Admin = lazy(() => import('./pages/admin/Admin'));
 const AdminCourses = lazy(() => import('./pages/admin/AdminCourses'));
 const AdminFormations = lazy(() => import('./pages/admin/AdminFormations'));
@@ -29,9 +31,11 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/catalogue" element={<Catalogue />} />
+        <Route path="/course/:id" element={<CourseDetail />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/profile" element={<Profile />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/admin-courses" element={<AdminCourses />} />
         <Route path="/admin-formations" element={<AdminFormations />} />

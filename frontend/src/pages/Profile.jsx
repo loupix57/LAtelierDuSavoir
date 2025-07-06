@@ -8,7 +8,8 @@ import {
   HStack,
   Badge,
   Avatar,
-  Container
+  Container,
+  Flex
 } from '@chakra-ui/react';
 import useAuth from '../hooks/useAuth';
 
@@ -18,7 +19,8 @@ export default function Profile() {
 
   // Dark mode maison (on lit le localStorage)
   const darkMode = typeof window !== 'undefined' && window.localStorage.getItem('theme') === 'dark';
-  const bg = darkMode ? '#232323' : '#fff';
+  const bg = darkMode ? '#232323' : '#f7fafd';
+  const cardBg = darkMode ? '#18120a' : '#fff';
   const borderColor = darkMode ? '#3e2c1a' : '#e0c9a6';
 
   useEffect(() => {
@@ -28,29 +30,39 @@ export default function Profile() {
   if (!user) return null;
 
   return (
-    <Box bg="gray.50" minH="100vh" py={8}>
-      <Container maxW="container.md">
+    <Box bg={bg} minH="100vh" py={{ base: 6, md: 12 }}>
+      <Flex justify="center" align="flex-start" minH="80vh" minW={{ base: '100%', md: 'container.md' }}>
         <Box
-          bg={bg}
-          p={8}
-          borderRadius="xl"
-          boxShadow="lg"
+          bg={cardBg}
+          p={{ base: 4, md: 8 }}
+          borderRadius="2xl"
+          boxShadow="xl"
           border="1px"
           borderColor={borderColor}
+          w="full"
+          maxW={{ base: '95vw', sm: '600px', md: '700px' }}
+          mt={4}
         >
           <VStack spacing={6} align="stretch">
-            <HStack spacing={4}>
-              <Avatar size="lg" name={user.name || user.email} bg="orange.500" />
+            <HStack spacing={6} align="center">
+              <Avatar size="xl" name={user.name || user.email} bg="orange.500" color="white" fontWeight="bold" fontSize="2xl" />
               <Box>
-                <Heading size="lg" color="orange.600">
+                <Heading size={{ base: 'md', md: 'lg' }} color="orange.600" mb={1}>
                   Mon profil
                 </Heading>
-                <Text color="gray.600">
+                <Text color="gray.700" fontSize={{ base: 'md', md: 'lg' }}>
                   Bienvenue, <b>{user.name || user.email}</b> !
                 </Text>
+                <Text color="gray.500" fontSize="sm" mt={1}>
+                  Email : <b>{user.email}</b>
+                </Text>
+                {user.created_at && (
+                  <Text color="gray.400" fontSize="sm" mt={1}>
+                    Inscrit depuis : {new Date(user.created_at).toLocaleDateString('fr-FR')}
+                  </Text>
+                )}
               </Box>
             </HStack>
-            
             <Box>
               <Text fontSize="sm" color="gray.500" textAlign="center">
                 Tu pourras bientôt voir ta progression, tes achats, et tes préférences ici !
@@ -58,7 +70,7 @@ export default function Profile() {
             </Box>
           </VStack>
         </Box>
-      </Container>
+      </Flex>
     </Box>
   );
 } 

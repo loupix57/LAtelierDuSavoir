@@ -1,8 +1,9 @@
-const { sequelize, User, Course, Chapter, Paragraph, Formation, FormationCourse, Test } = require('../src/models');
+const { sequelize, User, Course, Chapter, Paragraph, Formation, FormationCourse, Test, UserCourse } = require('../src/models');
 const userSeeds = require('./seeds/userSeeds');
 const courseSeeds = require('./seeds/courseSeeds');
 const formationSeeds = require('./seeds/formationSeeds');
 const testSeeds = require('./seeds/testSeeds');
+const userCourseSeeds = require('./seeds/userCourseSeeds');
 
 const runAllSeeds = async () => {
   try {
@@ -21,7 +22,20 @@ const runAllSeeds = async () => {
     await Formation.sync();
     await FormationCourse.sync();
     await Test.sync();
+    await UserCourse.sync();
     console.log('✅ Toutes les tables sont synchronisées\n');
+
+    // Vider toutes les tables avant de lancer les seeds
+    console.log('🧹 Vidage des tables...');
+    await UserCourse.destroy({ where: {} });
+    await FormationCourse.destroy({ where: {} });
+    await Test.destroy({ where: {} });
+    await Paragraph.destroy({ where: {} });
+    await Chapter.destroy({ where: {} });
+    await Course.destroy({ where: {} });
+    await Formation.destroy({ where: {} });
+    await User.destroy({ where: {} });
+    console.log('✅ Toutes les tables ont été vidées !\n');
 
     // Exécuter les seeds dans l'ordre
     console.log('👥 Création des utilisateurs...');
@@ -40,12 +54,17 @@ const runAllSeeds = async () => {
     await testSeeds();
     console.log('');
 
+    console.log('💾 Ajout des achats utilisateurs...');
+    await userCourseSeeds();
+    console.log('');
+
     console.log('🎉 Tous les seeds ont été exécutés avec succès !');
     console.log('\n📊 Résumé :');
     console.log('- 5 utilisateurs créés (1 admin + 4 utilisateurs)');
     console.log('- 3 cours créés (JavaScript, React, Node.js)');
     console.log('- 3 formations créées (Full Stack, Frontend, Backend)');
     console.log('- 2 tests créés (JavaScript et React)');
+    console.log('- 5 achats utilisateurs créés');
 
     process.exit(0);
   } catch (error) {
